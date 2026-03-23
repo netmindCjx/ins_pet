@@ -1,0 +1,102 @@
+{
+  "id": "instagram-agent",
+  "name": "Instagram Agent",
+  "description": "OpenClaw-first Instagram comment automation with soul-state and shared memory.",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "verifyToken": {
+        "type": "string"
+      },
+      "appSecret": {
+        "type": "string"
+      },
+      "accessToken": {
+        "type": "string"
+      },
+      "businessAccountId": {
+        "type": "string"
+      },
+      "gatewayBaseUrl": {
+        "type": "string"
+      },
+      "gatewayToken": {
+        "type": "string"
+      },
+      "agentId": {
+        "type": "string"
+      },
+      "storyPublishWebhookUrl": {
+        "type": "string"
+      },
+      "storyPublishWebhookAuthHeader": {
+        "type": "string"
+      },
+      "defaultImageUrl": {
+        "type": "string"
+      },
+      "workspaceRoot": {
+        "type": "string"
+      },
+      "autoReplyComments": {
+        "type": "boolean"
+      },
+      "debug": {
+        "type": "boolean"
+      }
+    },
+    "required": []
+  },
+  "uiHints": {
+    "verifyToken": {
+      "label": "Instagram Verify Token",
+      "help": "Meta webhook verification token."
+    },
+    "appSecret": {
+      "label": "Meta App Secret",
+      "help": "Used to verify X-Hub-Signature-256.",
+      "sensitive": true
+    },
+    "accessToken": {
+      "label": "Instagram Access Token",
+      "help": "Instagram Graph API token.",
+      "sensitive": true
+    },
+    "businessAccountId": {
+      "label": "Business Account ID",
+      "help": "Instagram Business Account ID used for publishing and comment replies."
+    },
+    "gatewayBaseUrl": {
+      "label": "Gateway Base URL",
+      "help": "Usually http://127.0.0.1:18789."
+    },
+    "gatewayToken": {
+      "label": "Gateway Token",
+      "help": "Bearer token used when the webhook route calls back into OpenClaw.",
+      "sensitive": true
+    },
+    "agentId": {
+      "label": "Agent ID",
+      "help": "Default OpenClaw agent id to run for Instagram comment events."
+    },
+    "storyPublishWebhookUrl": {
+      "label": "Story Publish Webhook",
+      "help": "Optional custom endpoint for Story publishing if you use browser automation."
+    },
+    "workspaceRoot": {
+      "label": "Workspace Root",
+      "help": "Optional override for where SOUL and memory files live.",
+      "advanced": true
+    },
+    "autoReplyComments": {
+      "label": "Auto Reply Comments",
+      "help": "If true, webhook events trigger an agent run automatically."
+    },
+    "debug": {
+      "label": "Debug Logging",
+      "help": "Enable verbose plugin logs.",
+      "advanced": true
+    }
+  }
+}

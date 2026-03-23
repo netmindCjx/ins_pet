@@ -1,0 +1,42 @@
+{
+  // Merge the relevant parts into ~/.openclaw/openclaw.json
+  "gateway": {
+    "auth": {
+      "mode": "token",
+      "token": "${OPENCLAW_GATEWAY_TOKEN}"
+    },
+    "http": {
+      "endpoints": {
+        "chatCompletions": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "workspace": "/absolute/path/to/your/openclaw-workspace"
+    }
+  },
+  "plugins": {
+    "entries": {
+      "instagram-agent": {
+        "enabled": true,
+        "config": {
+          "verifyToken": "${INSTAGRAM_WEBHOOK_VERIFY_TOKEN}",
+          "appSecret": "${FACEBOOK_APP_SECRET}",
+          "accessToken": "${INSTAGRAM_ACCESS_TOKEN}",
+          "businessAccountId": "${INSTAGRAM_BUSINESS_ACCOUNT_ID}",
+          "gatewayBaseUrl": "http://127.0.0.1:18789",
+          "gatewayToken": "${OPENCLAW_GATEWAY_TOKEN}",
+          "agentId": "main",
+          "defaultImageUrl": "https://example.com/default-instagram-image.jpg",
+          "storyPublishWebhookUrl": "https://your-private-service.example.com/instagram/story",
+          "storyPublishWebhookAuthHeader": "Bearer ${STORY_PUBLISH_TOKEN}",
+          "autoReplyComments": true,
+          "debug": true
+        }
+      }
+    }
+  }
+}
